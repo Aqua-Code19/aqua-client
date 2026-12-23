@@ -1,137 +1,188 @@
 <!DOCTYPE html>
+<!-- Erzeugt von Werkzeuge/webseite-bauen.mjs, bitte dort ändern -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aqua Client</title>
-<meta name="description" content="Aqua Client ist ein Launcher für die Minecraft Java Edition und gerade in Entwicklung.">
+<title>Aqua Client: Minecraft-Launcher mit Profilen, Mods und Cosmetics</title>
+<meta name="description" content="Kostenloser Launcher für die Minecraft Java Edition: Profile, Mods, Freunde, Cosmetics, Emotes und Welten-Sicherung in einem Programm.">
+<meta name="theme-color" content="#060b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aqua Client">
+<meta property="og:description" content="Kostenloser Launcher für die Minecraft Java Edition: Profile, Mods, Freunde, Cosmetics, Emotes und Welten-Sicherung in einem Programm.">
+<meta property="og:url" content="https://aqua-code19.github.io/aqua-client/de.html">
+<meta property="og:image" content="https://aqua-code19.github.io/aqua-client/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aqua-code19.github.io/aqua-client/de.html">
+<link rel="alternate" hreflang="de" href="https://aqua-code19.github.io/aqua-client/de.html">
+<link rel="alternate" hreflang="en" href="https://aqua-code19.github.io/aqua-client/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="module" src="seite.js"></script>
 </head>
 <body id="top">
+<a class="skip" href="#main">Zum Inhalt</a>
 <header>
   <div class="container">
-    <a class="brand" href="#top"><img src="logo.svg" alt="" width="34" height="34"><div>AQUA <span>CLIENT</span></div></a>
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="34" height="34"><span>AQUA <b>CLIENT</b></span></a>
     <nav id="nav">
-      <a href="#funktionen">Funktionen</a>
-      <a href="#entwuerfe">Entwürfe</a>
+      <a href="#launcher">Launcher</a>
+      <a href="#spiel">Im Spiel</a>
+      <a href="#probieren">Ausprobieren</a>
       <a href="#datenschutz">Datenschutz</a>
-      <a href="#fragen">Häufige Fragen</a>
+      <a href="#fragen">Fragen</a>
     </nav>
     <a class="button small" href="index.html" lang="en" hreflang="en">English</a>
     <button class="button small menu" type="button" aria-controls="nav" aria-expanded="false">Menü</button>
   </div>
 </header>
-<main>
+<main id="main">
   <section class="hero">
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div class="container">
-      <div class="badge">In Entwicklung · Minecraft Java Edition</div>
-      <h1>Deine Profile. Deine Mods. <span>Aqua Client.</span></h1>
-      <p>Ein Windows-Launcher für die Minecraft Java Edition, der Profile, Mods und Skins an einem Ort verwaltet.</p>
-      <div class="buttons">
-        <a class="button primary" href="Aqua-Client.exe" download>Beta herunterladen</a>
-        <a class="button" href="#funktionen">Funktionen ansehen</a>
+      <h1>Dein Minecraft. <span>Alles in einem Launcher.</span></h1>
+      <p class="lead">Profile, Mods, Freunde, Cosmetics und Emotes für die Minecraft Java Edition. Kostenlos und ohne Installation.</p>
+      <div class="buttons"><a class="button primary big" href="Aqua-Client.exe" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.500l4 4 4-4M4.500 16v3.500h15V16"/></svg>Kostenlos herunterladen</a><a class="button big" href="#launcher">Ansehen</a></div>
+      <p class="facts">Version <span data-version>0.10.0</span> · Windows 10 und 11<span data-size></span></p>
+      <div class="shot hero-shot"><img src="bilder/launcher-start.webp" alt="Startseite des Aqua Clients mit Profil, Figur mit Flügeln und Freundesliste" width="2000" height="1250" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section id="launcher">
+    <div class="container">
+      <div class="intro reveal"><h2>Ein Launcher, der alles kann</h2><p>Das sind echte Bilder aus dem Programm. Namen und Zahlen darin sind Beispiele.</p></div>
+      <div class="tour reveal">
+        <div class="tabs" role="tablist" aria-label="Bereiche des Launchers">
+          <button type="button" role="tab" id="tab-shop" aria-controls="bild-shop" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span><strong>Cosmetics und Emotes</strong><small>Flügel, Umhänge, Kronen und Emotes in deinen Farben. Alles kostenlos, du trägst es auch im Spiel.</small></span></button>
+          <button type="button" role="tab" id="tab-freunde" aria-controls="bild-freunde" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.8-3.2 3-4.7 6-4.7s5.2 1.5 6 4.7M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.9.6 3.1 2 3.6 4.3"/></svg><span><strong>Freunde</strong><small>Sieh, wer online ist, schreib Nachrichten und lade Freunde mit einem Klick auf deinen Server ein.</small></span></button>
+          <button type="button" role="tab" id="tab-welten" aria-controls="bild-welten" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500S9.500 5.800 12 3.500z"/></svg><span><strong>Welten sichern</strong><small>Ein Klick sichert deine Welt. Geht etwas schief, holst du den alten Stand zurück.</small></span></button>
+          <button type="button" role="tab" id="tab-screenshots" aria-controls="bild-screenshots" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.700" cy="10" r="1.600"/><path d="m4 17 5-4 3.500 2.800 3.500-3.300 4.500 4"/></svg><span><strong>Screenshots</strong><small>Alle Bilder aus allen Profilen an einem Ort. Ansehen, kopieren, in Discord einfügen.</small></span></button>
+          <button type="button" role="tab" id="tab-server" aria-controls="bild-server" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><span><strong>Server</strong><small>Du siehst vorher, wer online ist und wie gut die Verbindung ist. Ein Klick startet Minecraft und verbindet dich.</small></span></button>
         </div>
-      <p class="note">Frühe Testversion für Windows 10 und 11, kostenlos. Du brauchst ein Konto, das Minecraft Java besitzt.</p>
-      <div class="window" role="img" aria-label="Vereinfachte Darstellung des Launchers">
-        <div class="window-bar"><div class="brand"><img src="logo.svg" alt="" width="22" height="22"><div>AQUA <span>CLIENT</span></div></div><i></i></div>
-        <div class="window-body">
-          <div class="window-side"><span class="on">Start</span><span>Versionen</span><span>Profile</span><span>Mods</span><span>Skins</span></div>
-          <div class="window-main"><div class="window-play">Spielen<small>Fabric · 26.3</small></div></div>
+        <div class="panels">
+          <div role="tabpanel" id="bild-shop" aria-labelledby="tab-shop"><div class="shot"><img src="bilder/launcher-shop.webp" alt="Bild vom Launcher: Cosmetics und Emotes" width="1800" height="1125" loading="lazy"></div><p>Flügel, Umhänge, Kronen und Emotes in deinen Farben. Alles kostenlos, du trägst es auch im Spiel.</p></div>
+          <div role="tabpanel" id="bild-freunde" aria-labelledby="tab-freunde" hidden><div class="shot"><img src="bilder/launcher-freunde.webp" alt="Bild vom Launcher: Freunde" width="1800" height="1125" loading="lazy"></div><p>Sieh, wer online ist, schreib Nachrichten und lade Freunde mit einem Klick auf deinen Server ein.</p></div>
+          <div role="tabpanel" id="bild-welten" aria-labelledby="tab-welten" hidden><div class="shot"><img src="bilder/launcher-welten.webp" alt="Bild vom Launcher: Welten sichern" width="1800" height="1125" loading="lazy"></div><p>Ein Klick sichert deine Welt. Geht etwas schief, holst du den alten Stand zurück.</p></div>
+          <div role="tabpanel" id="bild-screenshots" aria-labelledby="tab-screenshots" hidden><div class="shot"><img src="bilder/launcher-screenshots.webp" alt="Bild vom Launcher: Screenshots" width="1800" height="1125" loading="lazy"></div><p>Alle Bilder aus allen Profilen an einem Ort. Ansehen, kopieren, in Discord einfügen.</p></div>
+          <div role="tabpanel" id="bild-server" aria-labelledby="tab-server" hidden><div class="shot"><img src="bilder/launcher-server.webp" alt="Bild vom Launcher: Server" width="1800" height="1125" loading="lazy"></div><p>Du siehst vorher, wer online ist und wie gut die Verbindung ist. Ein Klick startet Minecraft und verbindet dich.</p></div>
         </div>
       </div>
+      <ul class="more">
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8.5 4.5L12 13 3.500 8.500zM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><h3>Eigene Profile</h3><p>Jedes Profil hat eigene Mods, Welten und Einstellungen.</p></li>
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5a2.5 2.5 0 0 1 5 0V8h4.5v4H20a2.5 2.5 0 0 1 0 5h-1.5v3.5H14V19a2.5 2.5 0 0 0-5 0v1.5H4.5V16H6a2.5 2.5 0 0 0 0-5H4.5V8H9z"/></svg><h3>Mods mit einem Klick</h3><p>Mods, Modpacks, Resource Packs und Shader von Modrinth, samt allem, was sie brauchen.</p></li>
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><h3>Updates für Mods</h3><p>Der Launcher zeigt, was veraltet ist, und lädt die passende Version.</p></li>
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 10.5l6.5 3L13.5 20zM10.5 13.5 20 4"/></svg><h3>Profile weitergeben</h3><p>Gib dein Profil als Datei weiter, dann haben alle dieselben Mods.</p></li>
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4 6.500l1.500 4.500L8 10v10h8V10l2.500 1L20 6.500 15.500 4c-.7 1.400-2 2.200-3.500 2.200S9.200 5.400 8.500 4z"/></svg><h3>Skins</h3><p>Sammle deine Skins, sieh sie in 3D an und zieh sie direkt an.</p></li>
+        <li class="reveal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>Alle Versionen</h3><p>Von der Alpha bis zum Snapshot. Mods laufen mit Fabric, Forge, NeoForge und Quilt.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="funktionen">
+  <section id="spiel">
     <div class="container">
-      <div class="intro"><h2>Das steckt schon drin</h2><p>Das kannst du in der Beta schon ausprobieren.</p></div>
-      <div class="grid">
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8.5 4.5L12 13 3.5 8.500zM3.500 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></svg><h3>Eigene Profile</h3><p>Jedes Profil hat seinen eigenen Ordner für Mods, Welten, Resource Packs und Einstellungen. So kommt sich nichts in die Quere.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.500a2.500 2.500 0 0 1 5 0V8h4.500v4H20a2.500 2.500 0 0 1 0 5h-1.500v3.500H14V19a2.500 2.500 0 0 0-5 0v1.500H4.500V16H6a2.500 2.500 0 0 0 0-5H4.500V8H9z"/></svg><h3>Mods, Resource Packs und Shader</h3><p>Durchsuche Modrinth direkt im Launcher. Benötigte Zusatz-Mods kommen automatisch dazu.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4h-4"/></svg><h3>Updates mit einem Klick</h3><p>Der Launcher zeigt dir, was veraltet ist, und lädt die passende neue Version für dein Profil.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="2.200"/></svg><h3>Mods ein- und ausschalten</h3><p>Schalte einzelne Mods mit einem Klick aus, ohne Dateien zu verschieben oder zu löschen.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4 4 6.500l1.500 4.500L8 10v10h8V10l2.500 1L20 6.500 15.500 4c-.7 1.400-2 2.200-3.500 2.200S9.200 5.400 8.500 4z"/></svg><h3>Skin-Sammlung</h3><p>Sammle deine Skins und sieh sie dir in 3D an, bevor du sie anziehst.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7.500-3.500 7.500-9V5.500L12 3 4.500 5.500V12c0 5.500 7.500 9 7.500 9z"/><path d="m9 11.500 2.200 2.200L15 10"/></svg><h3>Anmeldung mit Microsoft</h3><p>Melde dich mit mehreren Konten an und wechsle schnell hin und her.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.500l4 4 4-4M4.500 16v3.500h15V16"/></svg><h3>Welten sichern</h3><p>Sichere Welten mit einem Klick oder vor jedem Start von selbst, und hol einen alten Stand zurück.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.700" cy="10" r="1.600"/><path d="m4 17 5-4 3.500 2.800 3.500-3.300 4.500 4"/></svg><h3>Screenshots an einem Ort</h3><p>Alle Bilder aus deinen Profilen ansehen, kopieren und aufräumen.</p></div>
-        <div class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.8-3.2 3-4.7 6-4.7s5.2 1.5 6 4.7M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.9.6 3.1 2 3.6 4.3"/></svg><h3>Mit Freunden spielen</h3><p>Lade Freunde auf einen Server ein und gib dein Profil als Datei weiter, damit alle dieselben Mods haben.</p></div>
+      <div class="intro reveal"><h2>Auch im Spiel dabei</h2><p>Eigenes Hauptmenü mit Winterwelt und über 100 Mods in einem Menü. Zurzeit für Minecraft 26.3 mit Fabric.</p></div>
+      <div class="ingame">
+        <figure class="reveal wide"><img src="bilder/spiel-hauptmenue.webp" alt="Hauptmenü von Aqua im Spiel: verschneite Hütte unter Polarlichtern" width="1600" height="1074" loading="lazy"></figure>
+        <figure class="reveal"><img src="bilder/spiel-mods.webp" alt="Mod-Menü im Spiel mit Schaltern für jede Mod" width="1068" height="960" loading="lazy"></figure>
+        <dl class="reveal">
+          <div><dt>Aqua-Handy</dt><dd>Pfeil hoch holt es in die Hand: Chat, Kamera, Fotos, Musik, Notizen und zwei Spiele</dd></div>
+          <div><dt>Telefon und Videoanrufe (Beta)</dt><dd>Sprich mit Freunden und zeig ihnen live deine Welt, auch über verschiedene Server</dd></div>
+          <div><dt>Anzeigen</dt><dd>FPS, Tasten, Rüstung, Koordinaten, Musik und mehr, frei verschiebbar</dd></div>
+          <div><dt>Songtexte in 3D</dt><dd>Die Wörter deines Liedes fliegen im Takt durch die Welt</dd></div>
+          <div><dt>Eigener Himmel</dt><dd>Galaxie, Polarlichter oder dein eigenes Bild</dd></div>
+          <div><dt>PvP-Training</dt><dd>Ein Trainingsbot für den Einzelspieler</dd></div>
+          <div><dt>Emote-Rad</dt><dd>X halten, auswählen, loslassen</dd></div>
+          <div><dt>Performance-Mode</dt><dd>Lässt weg, was du ohnehin nicht siehst</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="scene steps">
-    <div class="container">
-      <div class="intro"><h2>So geht es</h2><p>Herunterladen, öffnen, mit Microsoft anmelden. Installieren musst du nichts.</p></div>
-      <div class="grid">
-        <div class="card"><div class="number">1</div><h3>Profil anlegen</h3><p>Wähle Mod-Loader und Minecraft-Version, zum Beispiel Fabric oder NeoForge.</p></div>
-        <div class="card"><div class="number">2</div><h3>Mods aussuchen</h3><p>Such dir Mods, Resource Packs und Shader aus. Der Launcher legt sie in den richtigen Ordner.</p></div>
-        <div class="card"><div class="number">3</div><h3>Losspielen</h3><p>„Spielen“ startet Minecraft direkt. Beim ersten Mal lädt der Launcher die Spieldateien von Mojang.</p></div>
+  <section id="probieren">
+    <div class="container try">
+      <div class="reveal">
+        <h2>Probier es gleich hier aus</h2>
+        <p class="sub">Such dir ein Outfit und einen Emote aus. Mit der Maus oder dem Finger drehst du die Figur.</p>
+        <h3 id="outfit-title">Outfit</h3>
+        <div class="chips" role="group" aria-labelledby="outfit-title">
+          <button type="button" data-outfit="nordlicht" aria-pressed="true" disabled>Lichtfalter</button><button type="button" data-outfit="drache" aria-pressed="false" disabled>Drache</button><button type="button" data-outfit="galaxie" aria-pressed="false" disabled>Galaxie</button><button type="button" data-outfit="winter" aria-pressed="false" disabled>Winternacht</button><button type="button" data-outfit="ohne" aria-pressed="false" disabled>Ohne</button>
+        </div>
+        <h3 id="emote-title">Emote</h3>
+        <div class="chips" role="group" aria-labelledby="emote-title">
+          <button type="button" data-emote="" aria-pressed="true" disabled>Stehen</button><button type="button" data-emote="huhu" aria-pressed="false" disabled>Huhu!</button><button type="button" data-emote="disco" aria-pressed="false" disabled>Disco-Finger</button><button type="button" data-emote="roboter" aria-pressed="false" disabled>Roboter</button><button type="button" data-emote="hocktanz" aria-pressed="false" disabled>Hocktanz</button><button type="button" data-emote="luftgitarre" aria-pressed="false" disabled>Luftgitarre</button><button type="button" data-emote="salto" aria-pressed="false" disabled>Rückwärtssalto</button><button type="button" data-emote="djpult" aria-pressed="false" disabled>DJ-Pult</button><button type="button" data-emote="thron" aria-pressed="false" disabled>Goldthron</button><button type="button" data-emote="karton" aria-pressed="false" disabled>Nur ein Karton</button><button type="button" data-emote="sonnenliege" aria-pressed="false" disabled>Sonnenliege</button>
+        </div>
+        <p class="hint">Im Launcher warten 34 Emotes und 27 Cosmetics, die Farben wählst du selbst.</p>
+      </div>
+      <div class="stage" id="stage"><img src="bilder/figur.webp" alt="3D-Figur mit leuchtenden Flügeln und Krone" width="900" height="900" loading="lazy"><canvas id="figure" aria-hidden="true"></canvas></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="container split">
+      <div class="reveal">
+        <h2>So geht es los</h2>
+        <ol class="steps">
+          <li><h3>Herunterladen und öffnen</h3><p>Eine einzige Datei, installieren musst du nichts.</p></li>
+          <li><h3>Mit Microsoft anmelden</h3><p>Du brauchst ein Konto, das die Minecraft Java Edition besitzt.</p></li>
+          <li><h3>Profil anlegen und spielen</h3><p>Der Launcher lädt alles Nötige. Beim ersten Start dauert das etwas länger.</p></li>
+        </ol>
+      </div>
+      <div class="news reveal">
+        <h2>Neu in 0.10.0</h2>
+        <ul><li>Aqua-Handy im Spiel mit vielen Apps</li><li>Telefonieren und Videoanrufe mit Freunden (Beta)</li><li>Fotos und Selfies machen und verschicken</li><li>Zwei Handyspiele</li><li>Neue, weiche Klicksounds</li><li>Freunde blockieren</li></ul>
+        <p>Neue Versionen meldet der Launcher von selbst.</p>
       </div>
     </div>
   </section>
 
-  <section id="entwuerfe">
-    <div class="container">
-      <div class="intro"><h2>Wo es hingehen soll</h2><p>Das sind Design-Entwürfe, keine Bilder aus dem fertigen Launcher. Inhalte und Zahlen darin sind Beispiele.</p></div>
-      <div class="grid drafts">
-        <figure><div data-label="Entwurf"><img src="bilder/entwurf-hud.webp" alt="Entwurf: Anzeigen im Spiel" width="1136" height="632" loading="lazy"></div><figcaption><strong>Anzeigen im Spiel</strong>Rüstung, Tasten und FPS frei auf dem Bildschirm anordnen.</figcaption></figure>
-        <figure><div data-label="Entwurf"><img src="bilder/entwurf-mods.webp" alt="Entwurf: Mod-Bibliothek" width="1136" height="632" loading="lazy"></div><figcaption><strong>Mod-Bibliothek</strong>Eingebaute Funktionen einzeln ein- und ausschalten.</figcaption></figure>
-        <figure><div data-label="Entwurf"><img src="bilder/entwurf-leistung.webp" alt="Entwurf: Leistung" width="1136" height="632" loading="lazy"></div><figcaption><strong>Leistung</strong>Optimierungen und Arbeitsspeicher auf einen Blick.</figcaption></figure>
-        <figure><div data-label="Entwurf"><img src="bilder/entwurf-profile.webp" alt="Entwurf: Profile" width="1136" height="632" loading="lazy"></div><figcaption><strong>Profile</strong>Einstellungen für verschiedene Spielweisen.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="scene privacy" id="datenschutz">
-    <div class="container">
-      <div class="intro"><h2>Anmeldung und Datenschutz</h2><p>Was mit deinem Konto und deinen Daten passiert.</p></div>
-      <div class="grid">
-        <div class="card"><h3>Dein Passwort</h3><p>Du meldest dich in deinem normalen Browser auf der Seite von Microsoft an. Der Launcher sieht dein Passwort nie.</p></div>
-        <div class="card"><h3>Worauf der Launcher zugreift</h3><p>Ob das Konto Minecraft besitzt, deinen Spielernamen sowie deine Skins und Umhänge. Konten ohne das Spiel lassen sich nicht benutzen.</p></div>
-        <div class="card"><h3>Was gespeichert wird</h3><p>Die Anmeldung liegt nur auf deinem PC und ist durch Windows verschlüsselt. Beim Abmelden wird sie dort gelöscht.</p></div>
-        <div class="card"><h3>Mit wem der Launcher spricht</h3><p>Mit Microsoft und Minecraft für dein Konto und die Spieldateien, mit den Servern der Mod-Loader, mit Modrinth für Mods, mit dieser Webseite für neue Versionen und mit Imgur und wsrv.nl für Bilder in Mod-Beschreibungen. Schaltest du im Spiel den Songtext ein, gehen Titel und Künstler des laufenden Liedes an lrclib.net. Auf der Seite „Server“ fragt der Launcher nur die Minecraft-Server, die du dort selbst einträgst, ob sie online sind. Schaltest du im Spiel „Songs über den Köpfen“ ein (anfangs aus), geht an den Aqua-Dienst (dienst.aquastudio.duckdns.org): dein Minecraft-Name, bestätigt über Mojang, ein Hash der Serveradresse statt der Adresse selbst, und Titel, Künstler und Stelle deines Songs, ein kleines Bild des Covers sowie Farbe, Schrift und Animation deines Songtexts. Andere Aqua-Spieler auf demselben Server, die dich sehen, bekommen davon alles außer dem Hash. Das Cover kannst du einzeln abschalten. Einen Song vergisst der Dienst 20 Sekunden nach der letzten Meldung. Wo du stehst, erfährt er nicht. Was er für Freunde und Cosmetics speichert, steht daneben. Sonst hat der Aqua Client keinen eigenen Server und sammelt keine Nutzungsdaten.</p></div>
-        <div class="card"><h3>Freunde und Nachrichten</h3><p>Aus, bis du sie im Launcher oder im Spiel einschaltest. Dann speichert der Aqua-Dienst deinen Minecraft-Namen und die Konto-ID, deine Freunde und Anfragen, Nachrichten bis zum Abholen (höchstens 30 Tage) und wann du zuletzt da warst. Freunde sehen, ob du online bist, was du spielst und nur auf Wunsch, auf welchem Server. Nachrichten sind auf dem Weg verschlüsselt, der Dienst könnte sie aber lesen. Eine Einladung auf einen Server ist eine solche Nachricht und enthält seine Adresse. Den Chatverlauf hebt nur dein PC auf. „Alles löschen“ auf der Seite „Freunde“ entfernt deine Daten vom Dienst, nach einem Jahr ohne Besuch geschieht das von selbst.</p></div>
-        <div class="card"><h3>Profile weitergeben</h3><p>Die Datei entsteht auf deinem PC, verschicken musst du sie selbst. Der Launcher fragt dabei Modrinth mit den Prüfsummen deiner Mod-Dateien, welche davon es dort gibt. Welten, Screenshots und deine Serverliste sind nie enthalten, Einstellungen nur, wenn du es anschaltest.</p></div>
-        <div class="card"><h3>Emotes</h3><p>Machst du im Spiel einen Emote, gehen dein Minecraft-Name, der Hash der Serveradresse, der Emote und seine bisherige Dauer an den Aqua-Dienst, damit andere Aqua-Spieler auf demselben Server ihn sehen. Der Dienst vergisst ihn 20 Sekunden nach der letzten Meldung. Mit „Andere Aqua-Spieler sehen meine Emotes“ schaltest du das ab.</p></div>
-        <div class="card"><h3>Cosmetics</h3><p>Ziehst du etwas aus dem Shop an, speichert der Aqua-Dienst zu deinem Minecraft-Namen und deiner Konto-ID, welche Teile du mit welchen Farben trägst, damit andere Aqua-Spieler sie sehen. Mit „Andere sehen mein Set“ schaltest du das ab. Auf einem Server fragt das Spiel mit den Konto-IDs der Spieler um dich herum, was sie tragen. Diese Anfragen speichert der Dienst nicht.</p></div>
+  <section id="datenschutz">
+    <div class="container narrow">
+      <div class="intro reveal"><h2>Deine Daten</h2><p>Dein Passwort sieht der Launcher nie. Hier steht genau, was mit deinen Daten passiert.</p></div>
+      <div class="folds">
+        <details open><summary>Dein Passwort</summary><p>Du meldest dich in deinem normalen Browser auf der Seite von Microsoft an. Der Launcher sieht dein Passwort nie.</p></details>
+        <details><summary>Worauf der Launcher zugreift</summary><p>Ob das Konto Minecraft besitzt, deinen Spielernamen sowie deine Skins und Umhänge. Konten ohne das Spiel lassen sich nicht benutzen.</p></details>
+        <details><summary>Was gespeichert wird</summary><p>Die Anmeldung liegt nur auf deinem PC und ist durch Windows verschlüsselt. Beim Abmelden wird sie dort gelöscht.</p></details>
+        <details><summary>Mit wem der Launcher spricht</summary><p>Mit Microsoft und Minecraft für dein Konto und die Spieldateien, mit den Servern der Mod-Loader, mit Modrinth für Mods, mit dieser Webseite für neue Versionen und mit Imgur und wsrv.nl für Bilder in Mod-Beschreibungen. Schaltest du im Spiel den Songtext ein, gehen Titel und Künstler des laufenden Liedes an lrclib.net. Auf der Seite „Server“ fragt der Launcher nur die Minecraft-Server, die du dort selbst einträgst, ob sie online sind. Schaltest du im Spiel „Songs über den Köpfen“ ein (anfangs aus), geht an den Aqua-Dienst (dienst.aquastudio.duckdns.org): dein Minecraft-Name, bestätigt über Mojang, ein Hash der Serveradresse statt der Adresse selbst, und Titel, Künstler und Stelle deines Songs, ein kleines Bild des Covers sowie Farbe, Schrift und Animation deines Songtexts. Andere Aqua-Spieler auf demselben Server, die dich sehen, bekommen davon alles außer dem Hash. Das Cover kannst du einzeln abschalten. Einen Song vergisst der Dienst 20 Sekunden nach der letzten Meldung. Wo du stehst, erfährt er nicht. Was er für Freunde und Cosmetics speichert, steht daneben. Sonst hat der Aqua Client keinen eigenen Server und sammelt keine Nutzungsdaten.</p></details>
+        <details><summary>Freunde und Nachrichten</summary><p>Aus, bis du sie im Launcher oder im Spiel einschaltest. Dann speichert der Aqua-Dienst deinen Minecraft-Namen und die Konto-ID, deine Freunde und Anfragen, Nachrichten bis zum Abholen (höchstens 30 Tage) und wann du zuletzt da warst. Freunde sehen, ob du online bist, was du spielst und nur auf Wunsch, auf welchem Server. Nachrichten sind auf dem Weg verschlüsselt, der Dienst könnte sie aber lesen. Eine Einladung auf einen Server ist eine solche Nachricht und enthält seine Adresse. Den Chatverlauf hebt nur dein PC auf. „Alles löschen“ auf der Seite „Freunde“ entfernt deine Daten vom Dienst, nach einem Jahr ohne Besuch geschieht das von selbst.</p></details>
+        <details><summary>Aqua-Handy, Anrufe und Fotos</summary><p>Anrufe gibt es nur zwischen Freunden. Ton und Bild laufen verschlüsselt zum Aqua-Dienst, der sie sofort an deinen Freund weitergibt. Er speichert nichts davon und nimmt nichts auf, könnte sie technisch aber mithören. Mikrofon und Kamera gehen erst an, wenn der Anruf angenommen ist, und du kannst beide jederzeit ausschalten. Die Kamera zeigt nur Minecraft, nie eine Webcam. Einen verpassten Anruf merkt sich der Dienst wie eine Nachricht, bis er abgeholt ist. Verschickte Fotos liegen dort, bis dein Freund sie bekommen hat, höchstens 30 Tage. Blockierst du jemanden, speichert der Dienst dessen Konto-ID. Holst du das Handy im Spiel heraus, erfahren andere Aqua-Spieler auf demselben Server das und welche Hülle es hat, auf demselben Weg wie bei Emotes. Mit „Andere sehen mein Handy“ schaltest du das ab. Notizen und Spielstände bleiben auf deinem PC.</p></details>
+        <details><summary>Profile weitergeben</summary><p>Die Datei entsteht auf deinem PC, verschicken musst du sie selbst. Der Launcher fragt dabei Modrinth mit den Prüfsummen deiner Mod-Dateien, welche davon es dort gibt. Welten, Screenshots und deine Serverliste sind nie enthalten, Einstellungen nur, wenn du es anschaltest.</p></details>
+        <details><summary>Emotes</summary><p>Machst du im Spiel einen Emote, gehen dein Minecraft-Name, der Hash der Serveradresse, der Emote und seine bisherige Dauer an den Aqua-Dienst, damit andere Aqua-Spieler auf demselben Server ihn sehen. Der Dienst vergisst ihn 20 Sekunden nach der letzten Meldung. Mit „Andere Aqua-Spieler sehen meine Emotes“ schaltest du das ab.</p></details>
+        <details><summary>Cosmetics</summary><p>Ziehst du etwas aus dem Shop an, speichert der Aqua-Dienst zu deinem Minecraft-Namen und deiner Konto-ID, welche Teile du mit welchen Farben trägst, damit andere Aqua-Spieler sie sehen. Mit „Andere sehen mein Set“ schaltest du das ab. Auf einem Server fragt das Spiel mit den Konto-IDs der Spieler um dich herum, was sie tragen. Diese Anfragen speichert der Dienst nicht.</p></details>
       </div>
     </div>
   </section>
 
   <section id="fragen">
-    <div class="container">
-      <div class="intro"><h2>Häufige Fragen</h2></div>
-      <div class="faq">
-        <details name="faq"><summary>Ist der Aqua Client schon fertig?</summary><p>Nein, das ist eine frühe Beta. Es kann noch Fehler geben. Alles im Shop ist kostenlos, kaufen kann man nichts.</p></details>
-        <details name="faq"><summary>Warum warnt Windows beim Öffnen?</summary><p>Die Datei ist neu und hat keine gekaufte Signatur, deshalb kennt Windows sie noch nicht. Lade sie nur von dieser Seite.</p></details>
-        <details name="faq"><summary>Brauche ich ein gekauftes Minecraft?</summary><p>Ja. Zum Anmelden und Spielen brauchst du ein Microsoft-Konto, das die Minecraft Java Edition besitzt.</p></details>
-        <details name="faq"><summary>Welche Mod-Loader gibt es?</summary><p>NeoForge, Forge, Fabric und Quilt. Profile ganz ohne Mods gehen auch.</p></details>
-        <details name="faq"><summary>Gehört der Aqua Client zu Mojang oder Microsoft?</summary><p>Nein. Er ist ein eigenes Projekt und kein offizielles Minecraft-Produkt.</p></details>
+    <div class="container narrow">
+      <div class="intro reveal"><h2>Häufige Fragen</h2></div>
+      <div class="folds">
+        <details><summary>Ist der Aqua Client schon fertig?</summary><p>Nein, das ist eine frühe Beta. Es kann noch Fehler geben. Alles im Shop ist kostenlos, kaufen kann man nichts.</p></details>
+        <details><summary>Warum warnt Windows beim Öffnen?</summary><p>Die Datei ist neu und hat keine gekaufte Signatur, deshalb kennt Windows sie noch nicht. Lade sie nur von dieser Seite.</p></details>
+        <details><summary>Brauche ich ein gekauftes Minecraft?</summary><p>Ja. Zum Anmelden und Spielen brauchst du ein Microsoft-Konto, das die Minecraft Java Edition besitzt.</p></details>
+        <details><summary>Welche Mod-Loader gibt es?</summary><p>NeoForge, Forge, Fabric und Quilt. Profile ganz ohne Mods gehen auch.</p></details>
+        <details><summary>Gehört der Aqua Client zu Mojang oder Microsoft?</summary><p>Nein. Er ist ein eigenes Projekt und kein offizielles Minecraft-Produkt.</p></details>
       </div>
     </div>
   </section>
 
   <section class="closing">
-    <div class="container"><div>
-      <h2>Noch nicht ganz fertig</h2>
-      <p>Die Beta wird weiter ausgebaut. Neue Versionen meldet der Aqua Client selbst, du findest sie auch hier.</p>
-      <a class="button" href="#top">Nach oben</a>
-    </div></div>
+    <div class="container reveal">
+      <h2>Bereit?</h2>
+      <p class="lead">Die Beta ist kostenlos und wird laufend besser.</p>
+      <div class="buttons"><a class="button primary big" href="Aqua-Client.exe" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.500l4 4 4-4M4.500 16v3.500h15V16"/></svg>Kostenlos herunterladen</a></div>
+      <p class="facts">Version <span data-version>0.10.0</span> · Windows 10 und 11<span data-size></span></p>
+    </div>
   </section>
 </main>
 <footer>
   <div class="container">
-    <div class="brand"><img src="logo.svg" alt="" width="30" height="30"><div>AQUA <span>CLIENT</span></div></div>
+    <div class="brand"><img src="logo.svg" alt="" width="30" height="30"><span>AQUA <b>CLIENT</b></span></div>
     <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p>
   </div>
 </footer>
-<script>
-  // Menü auf schmalen Bildschirmen
-  const nav = document.querySelector('#nav'), menu = document.querySelector('.menu');
-  const show = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
-  menu.addEventListener('click', () => show(!nav.classList.contains('open')));
-  nav.addEventListener('click', () => show(false));
-</script>
 </body>
 </html>
