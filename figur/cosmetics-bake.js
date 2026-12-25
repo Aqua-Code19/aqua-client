@@ -1,6 +1,7 @@
 // Macht aus den Ebenen eines Bildes (siehe Werkzeuge/cosmetics-zeichnen.mjs) und den gewählten Farben zwei fertige Bilder:
 // den Körper, den das Licht der Umgebung beleuchtet, und das Leuchten darüber. Der Mod rechnet in CosmeticArt.java genauso.
 import { parts } from './cosmetics.js';
+import { t } from './sprache.js';
 
 const layers = new Map(), baked = new Map();
 export const SIZE = 256;
@@ -17,7 +18,7 @@ export function load(art) {
         pen.drawImage(image, 0, 0);
         resolve(pen.getImageData(0, 0, image.width, image.height));
       };
-      image.onerror = () => reject(new Error(`Bild ${art} fehlt`));
+      image.onerror = () => reject(new Error(t`Bild ${art} fehlt`));
       image.src = `assets/cosmetics/${art}.png`;
     }));
   }

@@ -53,7 +53,7 @@ function region(width, height, paint) {
     pen.drawImage(image, sx, sy, width, height, x0, y0, width, height);
   };
   draw(0);
-  return { draw, place, uv: (a, b, c, d) => [(x0 + a + inset) / ATLAS, (y0 + b + inset) / ATLAS, (x0 + c - inset) / ATLAS, (y0 + d - inset) / ATLAS] };
+  return { draw, place, x0, y0, uv: (a, b, c, d) => [(x0 + a + inset) / ATLAS, (y0 + b + inset) / ATLAS, (x0 + c - inset) / ATLAS, (y0 + d - inset) / ATLAS] };
 }
 
 let seed = 0;
@@ -135,6 +135,13 @@ export function wear(look) {
   if (changed) upload();
 }
 
+// Der Skin-Editor malt immer in dasselbe Bild, wear merkt das nicht von selbst.
+export function refreshSkin(image) {
+  if (worn?.image !== image) return;
+  skinSpot.place(image, 0, 0);
+  upload();
+}
+
 /* ---------- Geometrie ---------- */
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -184,7 +191,8 @@ function createScene(view) {
   }
 
   // Zeichnet die Figur und liefert die Bewegungen von Körper und Kopf für angezogene Teile zurück. emote (aus sample) ersetzt die Haltung.
-  function character(t, lift, look, emote) {
+  // still: gerade Haltung, zum Bemalen.
+  function character(t, lift, look, emote, still) {
     const straight = box;
     // Wie box, aber am Gelenk in Scheiben zerlegt und gebogen
     const bent = (name) => ([x0, y0, z0], [x1, y1, z1], faces) => {
@@ -201,7 +209,7 @@ function createScene(view) {
       quad([c(x0, y1, z0), c(x1, y1, z0), c(x1, y1, z1), c(x0, y1, z1)], faces.top);
       quad([c(x0, y0, z1), c(x1, y0, z1), c(x1, y0, z0), c(x0, y0, z0)], faces.bottom);
     };
-    const breath = Math.sin(t * 1.7) * 0.025;
+    const breath = still ? -0.05 : Math.sin(t * 1.7) * 0.025;
     const swing = Math.sin(t * 1.1) * 0.06 + lift * 0.09;
     const bone = (name, pivot) => (point) => add(spin(sub(point, pivot), emote.bones[name].q), emote.bones[name].at);
     const body = emote ? bone('body', [0, 24, 0]) : (point) => [point[0], point[1] + lift, point[2]];
@@ -220,6 +228,7 @@ function createScene(view) {
       if (!worn) return box(from, to, example, move);
       const [base, over] = (worn.slim ? SLIM : WIDE)[name], grow = name === 'head' ? 0.5 : 0.25;
       box(from, to, base, move);
+      if (worn.bare) return; // nur der Körper, ohne die zweite Schicht
       box(from.map((value) => value - grow), to.map((value) => value + grow), over, move);
     };
     part('rightLeg', [-4, 0, -2], [0, 12, 2], leg, limb([-2, 12, 0], swing, 0));
@@ -388,6 +397,37 @@ function upload() {
   if (!gl) return;
   gl.bindTexture(gl.TEXTURE_2D, atlasTexture);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
+}
+
+// Welcher Bildpunkt des Skins an der Stelle px, py von target liegt: { x, y, outline } oder null. outline sind seine vier Ecken in target.
+// wanted(x, y) sagt, ob dieser Bildpunkt zählt. Gerechnet wird mit denselben Flächen, die render zeichnet.
+export function pick(target, view, px, py, build, wanted) {
+  const { width, height } = target, distance = view.height / 2 / FOV, scene = createScene({ ...view, distance }), list = scene.opaque;
+  build(scene);
+  const ray = [(px / width * 2 - 1) * FOV * width / height, (1 - py / height * 2) * FOV, -1];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let best = null, near = Infinity;
+  for (let at = 0; at < list.length; at += FIELDS * 6) { // je Viereck die Ecken 0, 1, 2, 0, 2, 3
+    const corner = (n) => list.slice(at + n * FIELDS, at + n * FIELDS + 5), a = corner(0), b = corner(1), d = corner(5);
+    const right = sub(b, a), down = sub(d, a), normal = cross(right, down), along = dot(normal, ray);
+    if (Math.abs(along) < 1e-9) continue;
+    const away = dot(normal, a) / along;
+    if (away <= 0 || away >= near) continue;
+    const point = sub(ray.map((value) => value * away), a), s = dot(point, right) / dot(right, right), t = dot(point, down) / dot(down, down);
+    if (s < 0 || s >= 1 || t < 0 || t >= 1) continue;
+    const u = (a[3] + (b[3] - a[3]) * s) * ATLAS - skinSpot.x0, v = (a[4] + (d[4] - a[4]) * t) * ATLAS - skinSpot.y0, x = Math.floor(u), y = Math.floor(v);
+    if (x < 0 || y < 0 || x > 63 || y > 63 || !wanted(x, y)) continue;
+    near = away;
+    const wide = Math.round((b[3] - a[3]) * ATLAS), high = Math.round((d[4] - a[4]) * ATLAS);
+    const column = Math.min(Math.abs(wide) - 1, Math.floor(s * Math.abs(wide))), row = Math.min(Math.abs(high) - 1, Math.floor(t * Math.abs(high)));
+    best = {
+      x, y, outline: [[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, k]) => {
+        const p = add(a, add(right.map((value) => value * (column + i) / Math.abs(wide)), down.map((value) => value * (row + k) / Math.abs(high))));
+        return [(p[0] / -p[2] / FOV * height / width + 1) / 2 * width, (1 - p[1] / -p[2] / FOV) / 2 * height];
+      }),
+    };
+  }
+  return best;
 }
 
 // Zeichnet eine Szene und kopiert sie in das 2D-Canvas target.

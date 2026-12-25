@@ -18,6 +18,9 @@ fetch('version.json').then((answer) => answer.json()).then(({ text }) => {
   for (const node of all('[data-size]')) node.textContent = ` · ${Math.round(size / 1e6)} MB`;
 }).catch(() => {});
 
+/* ---------- Downloads zählen: nur eine Summe. Geladen wird immer direkt, auch wenn der Dienst gerade nicht antwortet ---------- */
+for (const button of all('a[download]')) button.addEventListener('click', () => navigator.sendBeacon?.('https://dienst.aquastudio.duckdns.org/v1/download'));
+
 /* ---------- Einblenden beim Scrollen ---------- */
 if (!calm) {
   const seen = new IntersectionObserver((entries) => {
